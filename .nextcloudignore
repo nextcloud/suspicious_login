@@ -18,7 +18,16 @@
 /README.md
 /rector.php
 /renovate.json
+/REUSE.toml
 /screenshots
 /tests
 /vendor-bin
+/vendor/amphp/parallel/docs
+/vendor/amphp/sync/docs
+/vendor/andrewdalpino/okbloomer/tests
 /vendor/bin
+/vendor/rubix/ml/docs
+/vendor/rubix/ml/tests
+/vendor/rubix/tensor/docs
+/vendor/rubix/tensor/tests
+/vendor/wamania/php-stemmer/test
