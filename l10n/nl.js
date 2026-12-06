@@ -8,6 +8,6 @@ OC.L10N.register(
     "Suspicious Login" : "Verdacht inloggen",
     "New login detected" : "Nieuwe inlogpoging opgemerkt",
     "Detect and warn about suspicious IPs logging into Nextcloud\n\t" : "Verdachte IP-adressen die inloggen bij Nextcloud detecteren en ervoor waarschuwen\n\t",
-    "A new login into your account was detected. The IP address %s was classified as suspicious. If this was you, you can ignore this message. Otherwise you should change your password." : "We hebben een nieuwe inlog-poging bij je account opgemerkt. Het IP-adres %s is als verdacht aangemerkt. Als jij het was, kun je dit bericht negeren. Zo niet dan kun je het beste je wachtwoord aanpassen."
+    "A new login into your account was detected. The IP address %s was classified as suspicious. If this was you, you can ignore this message. Otherwise you should change your password." : "We hebben een nieuwe inlogpoging bij je account opgemerkt. Het IP-adres %s is als verdacht aangemerkt. Als jij het was, kun je dit bericht negeren. Zo niet dan kun je het beste je wachtwoord aanpassen."
 },
 "nplurals=2; plural=(n != 1);");
