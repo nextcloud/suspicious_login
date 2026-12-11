@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\SuspiciousLogin\Service;
 
+use OCA\SuspiciousLogin\AuditLog\Operation;
 use OCA\SuspiciousLogin\Db\SuspiciousLogin;
 use OCA\SuspiciousLogin\Db\SuspiciousLoginMapper;
 use OCA\SuspiciousLogin\Event\SuspiciousLoginEvent;
@@ -52,6 +53,11 @@ class LoginClassifier {
 		}
 
 		$this->logger->info("Detected a login from a suspicious login. user=$uid ip=$ip strategy=" . $strategy::getTypeName());
+		$this->dispatcher->dispatchTyped(Operation::LoginDetected->event('Suspicious login of user %s from IP address %s detected by the %s model', [
+			'userId' => $uid,
+			'ip' => $ip,
+			'strategy' => $strategy::getTypeName(),
+		]));
 
 		$login = $this->persistSuspiciousLogin($uid, $ip);
 		$this->notifyUser($uid, $ip, $login);
