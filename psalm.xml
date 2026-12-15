@@ -29,8 +29,6 @@
 	</projectFiles>
 	<extraFiles>
 		<directory name="vendor" />
-		<directory name="vendor-bin/psalm/vendor/nextcloud/ocp" />
-		<directory name="vendor-bin/psalm/vendor/psr" />
 		<directory name="vendor-bin/phpunit/vendor/christophwurst" />
 		<directory name="vendor-bin/phpunit/vendor/phpunit" />
 	</extraFiles>
