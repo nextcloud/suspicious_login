@@ -37,7 +37,7 @@
 		"classmap-authoritative": true,
 		"autoloader-suffix": "SuspiciousLogin",
 		"platform": {
-			"php": "8.2"
+			"php": "8.3"
 		},
 		"allow-plugins": {
 			"bamarni/composer-bin-plugin": true
@@ -47,5 +47,8 @@
 		"psr-4": {
 			"OCA\\SuspiciousLogin\\": "./lib/"
 		}
+	},
+	"require-dev": {
+		"nextcloud/ocp": "dev-master"
 	}
 }
