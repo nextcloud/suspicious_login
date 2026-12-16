@@ -33,6 +33,7 @@
 	],
 	"ignorePaths": [
 		".github/workflows/block-merge-freeze.yml",
+		".github/workflows/block-stable-migrations.yml",
 		".github/workflows/fixup.yml",
 		".github/workflows/lint-info-xml.yml",
 		".github/workflows/lint-php.yml",
@@ -41,9 +42,10 @@
 		".github/workflows/phpunit-mariadb.yml",
 		".github/workflows/phpunit-pgsql.yml",
 		".github/workflows/phpunit-sqlite.yml",
-		".github/workflows/pr-feedback.yml",
 		".github/workflows/psalm.yml",
-		".github/workflows/reuse.yml"
+		".github/workflows/release-relay.yml",
+		".github/workflows/reuse.yml",
+		".github/workflows/sync-workflow-templates.yml"
 	],
 	"packageRules": [
 		{
