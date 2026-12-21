@@ -1,6 +1,7 @@
 { "translations": {
     "New login location detected" : "لم يُمكن تحديد الموقع الذي تمّ منه الدخول",
     "More info about the suspicious IP address available on %s" : "مزيد من المعلومات عن عنوان IP المشبوه تجدها في %s",
+    "A new login into your account was detected. The IP address %s was classified as suspicious by an AI model. If this was you, you can ignore this message, as the AI model did not take any automated actions. Otherwise, you should change your password." : "تم اكتشاف تسجيل دخول جديد إلى حسابك. صنّف نموذج ذكاء اصطناعي عنوان IP %s على أنه مشبوه. إذا كنت أنت من قام بذلك، يمكنك تجاهل هذه الرسالة، إذ لم يتخذ نموذج الذكاء الاصطناعي أي إجراءات تلقائية. وإلا، فعليك تغيير كلمة المرور.",
     "Open %s ↗" : "إفتَح %s ↗",
     "Suspicious Login" : "دخولٌ مشبوهٌ",
     "New login detected" : " لم يتم كشف أي دخول جديد",
