@@ -31,6 +31,7 @@ class ETL extends Command {
 		);
 	}
 
+	#[\Override]
 	protected function execute(InputInterface $input, OutputInterface $output): int {
 		$max = $input->getOption('max');
 		$this->etlService->extractAndTransform(

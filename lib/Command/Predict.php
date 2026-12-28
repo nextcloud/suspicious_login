@@ -50,6 +50,7 @@ class Predict extends Command {
 		);
 	}
 
+	#[\Override]
 	protected function execute(InputInterface $input, OutputInterface $output): int {
 		$uid = $input->getArgument('uid');
 		$ip = $input->getArgument('ip');

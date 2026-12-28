@@ -105,6 +105,7 @@ class Train extends Command {
 		$this->registerStatsOption();
 	}
 
+	#[\Override]
 	protected function execute(InputInterface $input, OutputInterface $output): int {
 		$strategy = $input->getOption('v6') ? new IpV6Strategy() : new Ipv4Strategy();
 		$config = $strategy->getDefaultMlpConfig();

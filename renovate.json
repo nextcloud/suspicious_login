@@ -95,6 +95,11 @@
 			"description": "PHPUnit 13 needs PHP 8.4, we still support PHP 8.3",
 			"matchPackageNames": ["phpunit/phpunit"],
 			"allowedVersions": "<13"
+		},
+		{
+			"description": "The occ commands run with the Symfony version the server ships, which is 7",
+			"matchPackageNames": ["symfony/console"],
+			"allowedVersions": "<8"
 		}
 	],
 	"vulnerabilityAlerts": {
