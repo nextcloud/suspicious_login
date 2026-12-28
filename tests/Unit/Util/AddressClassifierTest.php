@@ -11,6 +11,7 @@ namespace OCA\SuspiciousLogin\Tests\Unit\Util;
 
 use ChristophWurst\Nextcloud\Testing\TestCase;
 use OCA\SuspiciousLogin\Util\AddressClassifier;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class AddressClassifierTest extends TestCase {
 	public static function ipV4Data(): array {
@@ -24,9 +25,7 @@ class AddressClassifierTest extends TestCase {
 		];
 	}
 
-	/**
-	 * @dataProvider ipV4Data
-	 */
+	#[DataProvider('ipV4Data')]
 	public function testIpV4($address, $expected) {
 		$isIpV4 = AddressClassifier::isIpV4($address);
 
@@ -47,9 +46,7 @@ class AddressClassifierTest extends TestCase {
 		];
 	}
 
-	/**
-	 * @dataProvider ipV6Data
-	 */
+	#[DataProvider('ipV6Data')]
 	public function testIpV6($address, $expected) {
 		$isIpV4 = AddressClassifier::isIpV6($address);
 

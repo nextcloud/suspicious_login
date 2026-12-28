@@ -11,6 +11,7 @@ namespace OCA\SuspiciousLogin\Tests\Unit\Util;
 
 use ChristophWurst\Nextcloud\Testing\TestCase;
 use OCA\SuspiciousLogin\Util\IPv6AddressParser;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class IPv6AddressParserTest extends TestCase {
 	public static function stripScopeIdentifierData(): array {
@@ -34,9 +35,7 @@ class IPv6AddressParserTest extends TestCase {
 		];
 	}
 
-	/**
-	 * @dataProvider stripScopeIdentifierData
-	 */
+	#[DataProvider('stripScopeIdentifierData')]
 	public function testStripScopeIdentifier(string $input, string $expected): void {
 		$result = IPv6AddressParser::stripScopeIdentifier($input);
 
