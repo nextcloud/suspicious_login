@@ -40,7 +40,7 @@ class NegativeSampleGeneratorTest extends TestCase {
 		$positiveVec = array_fill(0, 32, 1);
 		$randVec = array_fill(0, 32, 2);
 		$positives = new Unlabeled([array_merge($uidVec, $positiveVec)]);
-		$strategy = $this->createMock(AClassificationStrategy::class);
+		$strategy = $this->createStub(AClassificationStrategy::class);
 		$strategy->method('generateRandomIpVector')->willReturn($randVec);
 
 		$result = $this->generator->generateRandomFromPositiveSamples($positives, 1, $strategy);

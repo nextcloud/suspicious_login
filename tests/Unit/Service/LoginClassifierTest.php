@@ -23,6 +23,7 @@ use OCP\IRequest;
 use OCP\Log\Audit\CriticalActionPerformedEvent;
 use Override;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use Psr\Log\LoggerInterface;
 use function array_fill;
 
@@ -31,16 +32,14 @@ class LoginClassifierTest extends TestCase {
 	/** @var EstimatorService|MockObject */
 	private $estimatorService;
 
-	/** @var IRequest|MockObject */
-	private $request;
+	private IRequest&Stub $request;
 
 	/** @var SuspiciousLoginMapper|MockObject */
 	private $mapper;
 
-	private LoggerInterface&MockObject $logger;
+	private LoggerInterface&Stub $logger;
 
-	/** @var ITimeFactory|MockObject */
-	private $timeFactory;
+	private ITimeFactory&Stub $timeFactory;
 
 	/** @var IEventDispatcher|MockObject */
 	private $dispatcher;
@@ -52,10 +51,10 @@ class LoginClassifierTest extends TestCase {
 		parent::setUp();
 
 		$this->estimatorService = $this->createMock(EstimatorService::class);
-		$this->request = $this->createMock(IRequest::class);
-		$this->logger = $this->createMock(LoggerInterface::class);
+		$this->request = $this->createStub(IRequest::class);
+		$this->logger = $this->createStub(LoggerInterface::class);
 		$this->mapper = $this->createMock(SuspiciousLoginMapper::class);
-		$this->timeFactory = $this->createMock(ITimeFactory::class);
+		$this->timeFactory = $this->createStub(ITimeFactory::class);
 		$this->dispatcher = $this->createMock(IEventDispatcher::class);
 
 		$this->classifier = new LoginClassifier(
@@ -69,7 +68,11 @@ class LoginClassifierTest extends TestCase {
 	}
 
 	public function testProcessNotSuspiciousLogsNothing(): void {
-		$this->estimatorService->method('predict')->willReturn(true);
+		$this->estimatorService->expects(self::once())
+			->method('predict')
+			->willReturn(true);
+		$this->mapper->expects(self::never())
+			->method('insert');
 		$this->dispatcher->expects(self::never())
 			->method('dispatchTyped');
 
@@ -78,8 +81,12 @@ class LoginClassifierTest extends TestCase {
 
 	public function testProcessLogsAuditEvent(): void {
 		$this->timeFactory->method('getTime')->willReturn(1000000);
-		$this->estimatorService->method('predict')->willReturn(false);
-		$this->mapper->method('findRelated')->willReturn([new SuspiciousLogin()]);
+		$this->estimatorService->expects(self::once())
+			->method('predict')
+			->willReturn(false);
+		$this->mapper->expects(self::once())
+			->method('findRelated')
+			->willReturn([new SuspiciousLogin()]);
 		$this->dispatcher->expects(self::once())
 			->method('dispatchTyped')
 			->willReturnCallback(function (CriticalActionPerformedEvent $event): void {
@@ -201,15 +208,20 @@ class LoginClassifierTest extends TestCase {
 		// A genuine account password that happens to match the app-password display format.
 		$realPassword = 'abcde-fghij-klmno-pqrst-uvwxy';
 		$this->request->method('getHeader')
-			->with('Authorization')
-			->willReturn('Basic ' . base64_encode('user:' . $realPassword));
+			->willReturnMap([
+				['Authorization', 'Basic ' . base64_encode('user:' . $realPassword)],
+			]);
 		$this->timeFactory->method('getTime')->willReturn(1000000);
 		$this->estimatorService->expects(self::once())
 			->method('predict')
 			->with('user', '1.2.3.4', self::equalTo(new Ipv4Strategy()))
 			->willReturn(false);
-		$this->mapper->method('findRelated')->willReturn([]);
-		$this->mapper->method('findRecentByUid')->willReturn([]);
+		$this->mapper->expects(self::once())
+			->method('findRelated')
+			->willReturn([]);
+		$this->mapper->expects(self::exactly(2))
+			->method('findRecentByUid')
+			->willReturn([]);
 		$this->dispatcher->expects(self::exactly(2))
 			->method('dispatchTyped');
 
