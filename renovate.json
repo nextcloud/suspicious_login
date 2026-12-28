@@ -90,6 +90,11 @@
 			"matchPackageNames": [
 				"amphp{/,}**"
 			]
+		},
+		{
+			"description": "PHPUnit 13 needs PHP 8.4, we still support PHP 8.3",
+			"matchPackageNames": ["phpunit/phpunit"],
+			"allowedVersions": "<13"
 		}
 	],
 	"vulnerabilityAlerts": {
