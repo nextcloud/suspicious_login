@@ -17,13 +17,6 @@ use Throwable;
 
 class CleanupModelsJob extends TimedJob {
 
-	/**
-	 * @var int Number of most recent models to keep per address type.
-	 *          Should match the number of models consumed by the statistics
-	 *          API.
-	 */
-	private const MODELS_TO_KEEP = 14;
-
 	public function __construct(
 		private readonly ModelStore $modelStore,
 		private readonly LoggerInterface $logger,
@@ -34,13 +27,13 @@ class CleanupModelsJob extends TimedJob {
 		// Run once per day
 		$this->setInterval(24 * 60 * 60);
 		$this->setTimeSensitivity(self::TIME_INSENSITIVE);
-		$this->allowParallelRuns = false;
+		$this->setAllowParallelRuns(false);
 	}
 
 	#[\Override]
 	protected function run($argument): void {
 		try {
-			$this->modelStore->cleanup(self::MODELS_TO_KEEP);
+			$this->modelStore->cleanup();
 		} catch (Throwable $e) {
 			$this->logger->error('Error during model cleanup: ' . $e->getMessage(), [
 				'exception' => $e,

@@ -62,6 +62,7 @@ class ModelMapper extends QBMapper {
 			->from($this->getTableName())
 			->where($qb->expr()->eq('address_type', $qb->createNamedParameter($addressType)))
 			->orderBy('created_at', 'desc')
+			->addOrderBy('id', 'desc')
 			->setMaxResults($max);
 
 		return $this->findEntities($query);
@@ -78,7 +79,8 @@ class ModelMapper extends QBMapper {
 			->from($this->getTableName())
 			->where($qb->expr()->eq('address_type', $qb->createNamedParameter($addressType)))
 			->setFirstResult($numberOfModelsToKeep)
-			->orderBy('created_at', 'desc');
+			->orderBy('created_at', 'desc')
+			->addOrderBy('id', 'desc');
 
 		return $this->findEntities($query);
 	}

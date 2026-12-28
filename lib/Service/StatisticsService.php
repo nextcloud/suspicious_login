@@ -39,8 +39,8 @@ class StatisticsService {
 		return new AppStatistics(
 			$this->isActive(),
 			array_merge(
-				$this->modelMapper->findMostRecent(14, Ipv4Strategy::getTypeName()),
-				$this->modelMapper->findMostRecent(14, IpV6Strategy::getTypeName())
+				$this->modelMapper->findMostRecent(ModelStore::MODELS_TO_KEEP, Ipv4Strategy::getTypeName()),
+				$this->modelMapper->findMostRecent(ModelStore::MODELS_TO_KEEP, IpV6Strategy::getTypeName())
 			),
 			TrainingDataConfig::default(),
 			$this->getTrainingDataStats()
