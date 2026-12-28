@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c51785783ca5dbcf85dcdf927c7f06cf",
+    "content-hash": "05591f0a2bb84e2ed9cddf3c2bfcc9ff",
     "packages": [
         {
             "name": "christophwurst/nextcloud_testing",
@@ -1953,7 +1953,7 @@
     "platform": {},
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.2"
+        "php": "8.3"
     },
     "plugin-api-version": "2.11.0"
 }
