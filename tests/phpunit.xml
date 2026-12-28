@@ -3,26 +3,18 @@
 	SPDX-FileCopyrightText: Nextcloud GmbH and Nextcloud contributors
 	SPDX-License-Identifier: CC0-1.0
 -->
-<phpunit bootstrap="bootstrap.php"
-	 verbose="true"
-	 convertDeprecationsToExceptions="true"
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 bootstrap="bootstrap.php"
 	 timeoutForSmallTests="900"
 	 timeoutForMediumTests="900"
-	 timeoutForLargeTests="900">
+	 timeoutForLargeTests="900"
+	 xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/12.5/phpunit.xsd">
 	<testsuite name="U2F app tests">
 		<directory suffix="Test.php">.</directory>
-	</testsuite><!-- filters for code coverage -->
-	<filter>
-		<whitelist>
-			<directory suffix=".php">../</directory>
-			<exclude>
-				<directory suffix=".php">../l10n</directory>
-				<directory suffix=".php">../tests</directory>
-			</exclude>
-		</whitelist>
-	</filter>
-	<logging>
-		<!-- and this is where your report will be written -->
-		<log type="coverage-clover" target="./clover.xml"/>
-	</logging>
+	</testsuite>
+	<source>
+		<include>
+			<directory suffix=".php">../lib</directory>
+		</include>
+	</source>
 </phpunit>
