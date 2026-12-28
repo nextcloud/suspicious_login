@@ -32,9 +32,6 @@
 		<directory name="vendor-bin/phpunit/vendor/christophwurst" />
 		<directory name="vendor-bin/phpunit/vendor/phpunit" />
 	</extraFiles>
-	<stubs>
-		<file name="tests/stubs/doctrine_dbal_types_type.php" />
-	</stubs>
 	<issueHandlers>
 		<UndefinedClass>
 			<errorLevel type="suppress">
