@@ -20,10 +20,11 @@ use OCP\IUser;
 use OCP\User\Events\UserLoggedInEvent;
 use Override;
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 
 class LoginListenerTest extends TestCase {
-	private IRequest&MockObject $request;
-	private ITimeFactory&MockObject $timeFactory;
+	private IRequest&Stub $request;
+	private ITimeFactory&Stub $timeFactory;
 	private LoginClassifier&MockObject $loginClassifier;
 
 	private LoginDataCollector&MockObject $loginDataCollector;
@@ -33,8 +34,8 @@ class LoginListenerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		$this->request = $this->createMock(IRequest::class);
-		$this->timeFactory = $this->createMock(ITimeFactory::class);
+		$this->request = $this->createStub(IRequest::class);
+		$this->timeFactory = $this->createStub(ITimeFactory::class);
 		$this->loginClassifier = $this->createMock(LoginClassifier::class);
 		$this->loginDataCollector = $this->createMock(LoginDataCollector::class);
 
@@ -50,6 +51,8 @@ class LoginListenerTest extends TestCase {
 		$event = $this->createStub(Event::class);
 		$this->loginClassifier->expects($this->never())
 			->method('process');
+		$this->loginDataCollector->expects($this->never())
+			->method('collectSuccessfulLogin');
 
 		/** @psalm-suppress InvalidArgument */
 		$this->listener->handle($event);
@@ -65,7 +68,7 @@ class LoginListenerTest extends TestCase {
 				$this->anything(),
 				$this->anything()
 			);
-		$user = $this->createMock(IUser::class);
+		$user = $this->createStub(IUser::class);
 		$user->method('getUID')->willReturn('user');
 		$event = new UserLoggedInEvent($user, 'user', null, true);
 
@@ -82,7 +85,7 @@ class LoginListenerTest extends TestCase {
 				$this->anything(),
 				$this->anything()
 			);
-		$user = $this->createMock(IUser::class);
+		$user = $this->createStub(IUser::class);
 		$user->method('getUID')->willReturn('user');
 		$event = new UserLoggedInEvent($user, 'user', null, false);
 
