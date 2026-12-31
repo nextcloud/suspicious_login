@@ -31,14 +31,6 @@
 		<directory name="vendor" />
 		<directory name="vendor-bin/phpunit/vendor/christophwurst" />
 		<directory name="vendor-bin/phpunit/vendor/phpunit" />
+		<directory name="vendor-bin/psalm/vendor/symfony/console" />
 	</extraFiles>
-	<issueHandlers>
-		<UndefinedClass>
-			<errorLevel type="suppress">
-				<referencedClass name="Symfony\Component\Console\Command\Command" />
-				<referencedClass name="Symfony\Component\Console\Output\OutputInterface" />
-				<referencedClass name="Symfony\Component\Console\Helper\ProgressBar" />
-			</errorLevel>
-		</UndefinedClass>
-	</issueHandlers>
 </psalm>

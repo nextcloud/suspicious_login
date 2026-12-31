@@ -50,6 +50,7 @@ class Optimize extends Command {
 		$this->registerStatsOption();
 	}
 
+	#[\Override]
 	protected function execute(InputInterface $input, OutputInterface $output): int {
 		if (extension_loaded('xdebug')) {
 			$output->writeln('<comment>XDebug is active. This will slow down the training processes.</comment>');
