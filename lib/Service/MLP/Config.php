@@ -24,7 +24,7 @@ class Config {
 	}
 
 	public static function default() {
-		return new static(
+		return new self(
 			330,
 			2,
 			0.005,
