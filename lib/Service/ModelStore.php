@@ -34,6 +34,12 @@ use function strlen;
 class ModelStore {
 	public const APPDATA_MODELS_FOLDER = 'models';
 
+	/**
+	 * Number of most recent models to keep per address type. The statistics
+	 * show all of them.
+	 */
+	public const MODELS_TO_KEEP = 14;
+
 	public function __construct(
 		private readonly ModelMapper $modelMapper,
 		private readonly IAppData $appData,
@@ -80,6 +86,14 @@ class ModelStore {
 		}
 		$cache = $this->cacheFactory->createLocal();
 		$cache->set($this->getCacheKey($id), $serialized);
+	}
+
+	private function evict(int $id): void {
+		if (!$this->cacheFactory->isLocalCacheAvailable()) {
+			return;
+		}
+		$cache = $this->cacheFactory->createLocal();
+		$cache->remove($this->getCacheKey($id));
 	}
 
 	/**
@@ -164,5 +178,61 @@ class ModelStore {
 			$this->modelMapper->delete($model);
 			throw $e;
 		}
+	}
+
+	/**
+	 * Remove old models, keeping only the most recent ones for each used
+	 * address type (IPv4 / IPv6).
+	 *
+	 * @throws \OCP\DB\Exception
+	 */
+	public function cleanup(): void {
+		$oldModels = array_merge(
+			$this->modelMapper->findOld(self::MODELS_TO_KEEP, Ipv4Strategy::getTypeName()),
+			$this->modelMapper->findOld(self::MODELS_TO_KEEP, IpV6Strategy::getTypeName())
+		);
+
+		if (empty($oldModels)) {
+			$this->logger->debug('No old models to clean up');
+			return;
+		}
+
+		$numberOfCleanedModels = 0;
+		foreach ($oldModels as $oldModel) {
+			try {
+				$this->remove($oldModel);
+				$numberOfCleanedModels++;
+			} catch (Throwable $e) {
+				$this->logger->error('Could not clean up old model ' . $oldModel->getId(), [
+					'exception' => $e,
+				]);
+			}
+		}
+
+		$this->logger->info("Cleaned up {$numberOfCleanedModels} old model(s)");
+	}
+
+	/**
+	 * The DB record goes last: any exception except for a missing file keeps it,
+	 * so that the next cleanup tries again.
+	 *
+	 * @throws \OCP\DB\Exception
+	 * @throws \OCP\Files\NotPermittedException
+	 */
+	private function remove(Model $model): void {
+		$id = $model->getId();
+		$this->logger->debug("Cleaning up old model $id");
+
+		try {
+			$this->appData->getFolder(self::APPDATA_MODELS_FOLDER)
+				->getFile((string)$id)
+				->delete();
+		} catch (NotFoundException) {
+			$this->logger->debug("Model file $id not found in app data, skipping file deletion");
+		}
+
+		$this->evict($id);
+
+		$this->modelMapper->delete($model);
 	}
 }
